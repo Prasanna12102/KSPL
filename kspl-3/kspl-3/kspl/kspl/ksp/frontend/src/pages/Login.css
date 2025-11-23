@@ -1,0 +1,443 @@
+/* Login.css - Enhanced and responsive styles for Login component */
+
+/* CSS Variables for consistent theming */
+:root {
+  --primary-color: #003366;
+  --primary-hover: #002244;
+  --secondary-color: #f8f9fa;
+  --accent-color: #007bff;
+  --accent-hover: #0056b3;
+  --text-primary: #2d3748;
+  --text-secondary: #718096;
+  --border-color: #e2e8f0;
+  --border-focus: #4299e1;
+  --error-color: #e53e3e;
+  --success-color: #38a169;
+  --shadow-light: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --shadow-medium: 0 4px 12px rgba(0, 0, 0, 0.15);
+  --shadow-heavy: 0 8px 25px rgba(0, 0, 0, 0.2);
+  --border-radius: 8px;
+  --border-radius-large: 12px;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Global reset for the login component */
+.login-container * {
+  box-sizing: border-box;
+}
+
+/* Main container */
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 1rem;
+  background-color: rgba(185, 188, 188, 0.449) ;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Login box */
+.login-box {
+  background: white;
+  padding: 2.5rem;
+  border-radius: var(--border-radius-large);
+  box-shadow: var(--shadow-heavy);
+  width: 100%;
+  max-width: 420px;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition);
+}
+
+/* .login-box::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+} */
+
+.login-box:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-heavy);
+}
+
+/* Title styling */
+.login-title {
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  position: relative;
+}
+
+.login-title::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  /* width: 60px;
+  height: 3px; */
+  background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+  border-radius: 2px;
+}
+
+/* Form group styling */
+.form-group {
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: var(--transition);
+}
+
+/* Enhanced input styling */
+.form-group input {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  border: 2px solid var(--border-color);
+  border-radius: var(--border-radius);
+  font-size: 1rem;
+  transition: var(--transition);
+  background-color: #fafafa;
+  color: var(--text-primary);
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--border-focus);
+  background-color: white;
+  box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
+  transform: translateY(-1px);
+}
+
+.form-group input:hover:not(:focus) {
+  border-color: #cbd5e0;
+  background-color: white;
+}
+
+.form-group input::placeholder {
+  color: var(--text-secondary);
+  transition: var(--transition);
+}
+
+.form-group input:focus::placeholder {
+  opacity: 0.7;
+  transform: translateX(4px);
+}
+
+/* Input validation states */
+.form-group input.error {
+  border-color: var(--error-color);
+  background-color: #fef5f5;
+}
+
+.form-group input.success {
+  border-color: var(--success-color);
+  background-color: #f0fff4;
+}
+
+/* Enhanced button styling */
+.login-btn {
+  width: 100%;
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+  color: white;
+  padding: 0.875rem 1rem;
+  border: none;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.login-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.login-btn:hover::before {
+  left: 100%;
+}
+
+.login-btn:hover {
+  background: linear-gradient(135deg, var(--primary-hover), #001122);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-medium);
+}
+
+.login-btn:active {
+  transform: translateY(0);
+  box-shadow: var(--shadow-light);
+}
+
+.login-btn:disabled {
+  background: #a0aec0;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Links styling */
+.login-links {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+  gap: 1rem;
+}
+
+.login-links a {
+  color: var(--accent-color);
+  text-decoration: none;
+  font-weight: 500;
+  transition: var(--transition);
+  position: relative;
+  padding: 0.25rem 0;
+}
+
+/* .login-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--accent-color);
+  transition: width 0.3s ease;
+} */
+
+/* .login-links a:hover {
+  color: var(--accent-hover);
+  transform: translateY(-1px);
+} */
+
+.login-links a:hover::after {
+  width: 100%;
+}
+
+/* Error text styling */
+.error-text {
+  color: var(--error-color);
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+/* Success text styling */
+.success-text {
+  color: var(--success-color);
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* Loading state */
+.login-btn.loading {
+  position: relative;
+  color: transparent;
+}
+
+.login-btn.loading::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 20px;
+  height: 20px;
+  border: 2px solid transparent;
+  border-top: 2px solid white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Password input container with eye icon */
+.password-input-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-input-container input {
+  padding-right: 2.5rem; /* Adjusted space for the eye icon */
+}
+
+.password-toggle-btn {
+  position: absolute;
+  right: 0.5rem; /* Adjusted position to be more inside */
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  transition: var(--transition);
+  border-radius: 4px;
+  width: 1.75rem; /* Reduced size */
+  height: 1.75rem; /* Reduced size */
+}
+
+.password-toggle-btn:hover {
+  color: black;
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.password-toggle-btn:focus {
+  outline: none;
+  color: black;
+  /* background-color: rgba(236, 239, 242, 0.919); */
+   box-shadow: 0 0 0 0 rgba(0, 3, 4, 0.916); 
+}
+
+.password-toggle-btn:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+.password-toggle-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.password-toggle-btn svg {
+  width: 18px; /* Reduced SVG size */
+  height: 18px; /* Reduced SVG size */
+  transition: var(--transition);
+}
+
+.password-toggle-btn:hover svg {
+  transform: scale(1.1);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .login-container {
+    padding: 0.5rem;
+  }
+  
+  .login-box {
+    padding: 2rem;
+    max-width: 100%;
+    margin: 0.5rem;
+  }
+  
+  .login-title {
+    font-size: 1.75rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .form-group {
+    margin-bottom: 1.25rem;
+  }
+  
+  .login-links {
+    flex-direction: column;
+    gap: 0.75rem;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-box {
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+  }
+  
+  .login-title {
+    font-size: 1.5rem;
+  }
+  
+  .form-group input {
+    padding: 0.75rem;
+    font-size: 0.95rem;
+  }
+  
+  .login-btn {
+    padding: 0.75rem;
+    font-size: 0.95rem;
+  }
+  
+  .password-input-container input {
+    padding-right: 2.25rem; /* Further adjusted for smaller screens */
+  }
+  
+  .password-toggle-btn {
+    right: 0.4rem; /* Further adjusted for smaller screens */
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  
+  .password-toggle-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+/* Accessibility improvements */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Focus visible for better accessibility */
+.login-btn:focus-visible,
+.login-links a:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .login-box {
+    border: 2px solid var(--text-primary);
+  }
+  
+  .form-group input {
+    border-width: 2px;
+  }
+}
+

@@ -1,0 +1,96 @@
+/* File: frontend/src/pages/AdminUsers.css (Additions) */
+
+/* Assuming you have existing styles for .admin-users-container, .admin-users-header, .user-info, .role-badge, .team-badge, .message, .loading-spinner, .error-message, .access-denied-message */
+
+.users-table-container {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  margin-top: 2rem;
+}
+
+.users-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.users-table th,
+.users-table td {
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.users-table th {
+  background-color: #f7fafc;
+  color: #2d3748;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.875rem;
+}
+
+.users-table tr:last-child td {
+  border-bottom: none;
+}
+
+.users-table tbody tr:hover {
+  background-color: #f7fafc;
+}
+
+.shift-select {
+  padding: 0.5rem;
+  border: 1px solid #cbd5e0;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  width: 100%;
+  max-width: 150px; /* Adjust as needed */
+}
+
+.assign-shift-button {
+  background-color: #4299e1; /* Blue */
+  color: white;
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.assign-shift-button:hover:not(:disabled) {
+  background-color: #3182ce;
+}
+
+.assign-shift-button:disabled {
+  background-color: #a0aec0;
+  cursor: not-allowed;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 4rem;
+  color: #718096;
+}
+
+/* Responsive adjustments for table */
+@media (max-width: 768px) {
+  .users-table-container {
+    overflow-x: auto; /* Make table scrollable on small screens */
+  }
+  .users-table {
+    min-width: 800px; /* Ensure table doesn't shrink too much */
+  }
+  .users-table th,
+  .users-table td {
+    padding: 0.75rem 0.5rem;
+    font-size: 0.8rem;
+  }
+  .shift-select {
+    max-width: 100px;
+  }
+  .assign-shift-button {
+    padding: 0.5rem 0.8rem;
+    font-size: 0.8rem;
+  }
+}

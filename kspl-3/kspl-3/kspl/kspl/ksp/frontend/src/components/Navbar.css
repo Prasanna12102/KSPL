@@ -1,0 +1,198 @@
+/* src/components/Navbar.css */
+.navbar {
+  background-color: #3681d1d5;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  padding: 0;
+  margin: 0;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  display: block;
+  padding: 10px 0;
+}
+
+.navbar a:hover {
+  text-decoration: underline;
+}
+
+/* User actions section */
+.user-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.user-name {
+  color: white;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+/* Notification icon styles */
+.notification-icon {
+  position: relative;
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 50%;
+  transition: background-color 0.3s ease;
+}
+
+.notification-icon:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.notification-bell {
+  font-size: 20px;
+  color: white;
+}
+
+.notification-count {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  background-color: #dc3545;
+  color: white;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: bold;
+  min-width: 18px;
+}
+
+/* Logout icon styles */
+.logout-icon {
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 50%;
+  transition: background-color 0.3s ease;
+}
+
+.logout-icon:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.logout-symbol {
+  font-size: 20px;
+  color: white;
+}
+
+/* Menu icon styles */
+.menu-icon {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 30px;
+  height: 21px;
+  cursor: pointer;
+  z-index: 10;
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.menu-line {
+  width: 100%;
+  height: 3px;
+  background-color: white;
+  transition: all 0.3s ease;
+}
+
+/* Hamburger menu animation */
+.menu-line.open:nth-child(1) {
+  transform: translateY(9px) rotate(45deg);
+}
+
+.menu-line.open:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-line.open:nth-child(3) {
+  transform: translateY(-9px) rotate(-45deg);
+}
+
+/* Mobile styles */
+@media screen and (max-width: 768px) {
+  .navbar {
+    justify-content: center;
+    padding: 15px 20px;
+  }
+  
+  .menu-icon {
+    display: flex;
+  }
+  
+  .nav-links.mobile {
+    flex-direction: column;
+    position: absolute;
+    left: -100%;
+    top: 100%;
+    width: 100%;
+    background-color: #1f2937;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: left 0.3s ease;
+    z-index: 100;
+    gap: 0;
+    max-height: 0;
+    overflow: hidden;
+  }
+  
+  .nav-links.mobile.open {
+    left: 0;
+    max-height: 500px; /* Adjust based on your menu height */
+    transition: left 0.3s ease, max-height 0.5s ease;
+  }
+  
+  .nav-links.mobile li {
+    width: 100%;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  .nav-links.mobile li:last-child {
+    border-bottom: none;
+  }
+  
+  .nav-links.mobile a {
+    padding: 15px 20px;
+    width: 100%;
+  }
+
+  .user-actions {
+    position: absolute;
+    right: 20px;
+    gap: 15px;
+  }
+
+  .user-name {
+    display: none; /* Hide user name on mobile to save space */
+  }
+
+  .notification-bell,
+  .logout-symbol {
+    font-size: 18px;
+  }
+
+  .notification-count {
+    width: 16px;
+    height: 16px;
+    font-size: 11px;
+  }
+}
+

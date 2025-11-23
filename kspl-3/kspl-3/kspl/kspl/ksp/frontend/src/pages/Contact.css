@@ -1,0 +1,380 @@
+/* Contact.css - Responsive styles for Contact page */
+.contact-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  font-family: 'Arial', sans-serif;
+  background-color: #fff;
+  color: #333;
+}
+
+.contact-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.contact-title {
+  font-size: 2.5rem;
+  color: #003366;
+  margin-bottom: 1rem;
+  font-weight: bold;
+}
+
+.contact-subtitle {
+  font-size: 1.2rem;
+  color: #666;
+  margin-bottom: 2rem;
+  line-height: 1.5;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.contact-card {
+  background-color: #f8f9fa;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid #e9ecef;
+}
+
+.contact-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.card-title {
+  font-size: 1.5rem;
+  color: #003366;
+  margin-bottom: 1.5rem;
+  border-bottom: 3px solid #003366;
+  padding-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.contact-info {
+  margin-bottom: 1rem;
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+.label {
+  font-weight: bold;
+  color: #555;
+  margin-right: 0.5rem;
+  display: inline-block;
+  min-width: 80px;
+}
+
+.value {
+  color: #333;
+  word-break: break-word;
+}
+
+.emergency-section {
+  background-color: #fff5f5;
+  border-radius: 12px;
+  padding: 2rem;
+  margin-top: 3rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border: 1px solid #fed7d7;
+}
+
+.emergency-title {
+  font-size: 1.5rem;
+  color: #c53030;
+  margin-bottom: 1.5rem;
+  border-bottom: 3px solid #c53030;
+  padding-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.emergency-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.emergency-contact {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background-color: white;
+  border-radius: 8px;
+  border: 1px solid #fed7d7;
+  transition: background-color 0.3s ease;
+}
+
+.emergency-contact:hover {
+  background-color: #fef5e7;
+}
+
+.emergency-label {
+  font-weight: 600;
+  color: #2d3748;
+  flex: 1;
+  margin-right: 1rem;
+}
+
+.emergency-number {
+  color: #c53030;
+  font-weight: bold;
+  font-size: 1.1rem;
+  white-space: nowrap;
+}
+
+.map-section {
+  margin-top: 3rem;
+  text-align: center;
+}
+
+.map-title {
+  font-size: 1.5rem;
+  color: #003366;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+}
+
+.map-container {
+  width: 100%;
+  height: 400px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e2e8f0;
+}
+
+.map-frame {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.map-address {
+  margin-top: 1rem;
+  font-size: 1rem;
+  color: #666;
+  line-height: 1.5;
+}
+
+.contact-footer {
+  margin-top: 3rem;
+  text-align: center;
+  color: #666;
+  font-size: 0.9rem;
+  padding-top: 2rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+/* Tablet styles */
+@media (max-width: 768px) {
+  .contact-container {
+    padding: 1.5rem;
+  }
+
+  .contact-title {
+    font-size: 2rem;
+  }
+
+  .contact-subtitle {
+    font-size: 1.1rem;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .contact-card {
+    padding: 1.5rem;
+  }
+
+  .card-title {
+    font-size: 1.3rem;
+  }
+
+  .emergency-section {
+    padding: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .emergency-grid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .emergency-contact {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 0.75rem;
+  }
+
+  .emergency-label {
+    margin-right: 0;
+  }
+
+  .map-container {
+    height: 300px;
+  }
+}
+
+/* Mobile styles */
+@media (max-width: 480px) {
+  .contact-container {
+    padding: 1rem;
+  }
+
+  .contact-header {
+    margin-bottom: 2rem;
+  }
+
+  .contact-title {
+    font-size: 1.75rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .contact-subtitle {
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-grid {
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-card {
+    padding: 1rem;
+  }
+
+  .card-title {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+  }
+
+  .contact-info {
+    font-size: 0.9rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .label {
+    display: block;
+    margin-bottom: 0.25rem;
+    min-width: auto;
+  }
+
+  .value {
+    display: block;
+    margin-left: 0;
+  }
+
+  .emergency-section {
+    padding: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .emergency-title {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+  }
+
+  .emergency-contact {
+    padding: 0.75rem;
+  }
+
+  .emergency-label {
+    font-size: 0.9rem;
+  }
+
+  .emergency-number {
+    font-size: 1rem;
+  }
+
+  .map-section {
+    margin-top: 2rem;
+  }
+
+  .map-title {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+  }
+
+  .map-container {
+    height: 250px;
+    border-radius: 8px;
+  }
+
+  .map-address {
+    font-size: 0.9rem;
+  }
+
+  .contact-footer {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    font-size: 0.85rem;
+  }
+}
+
+/* Extra small mobile devices */
+@media (max-width: 320px) {
+  .contact-container {
+    padding: 0.75rem;
+  }
+
+  .contact-title {
+    font-size: 1.5rem;
+  }
+
+  .contact-subtitle {
+    font-size: 0.95rem;
+  }
+
+  .contact-card {
+    padding: 0.75rem;
+  }
+
+  .card-title {
+    font-size: 1.1rem;
+  }
+
+  .contact-info {
+    font-size: 0.85rem;
+  }
+
+  .emergency-section {
+    padding: 0.75rem;
+  }
+
+  .emergency-title {
+    font-size: 1.2rem;
+  }
+
+  .emergency-contact {
+    padding: 0.5rem;
+  }
+
+  .emergency-label {
+    font-size: 0.85rem;
+  }
+
+  .emergency-number {
+    font-size: 0.95rem;
+  }
+
+  .map-container {
+    height: 200px;
+  }
+
+  .map-address {
+    font-size: 0.85rem;
+  }
+}
+
